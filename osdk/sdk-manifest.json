@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-855-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic855",
+  "ontologySha256": "19266fc1f5c682153e9227458a482ef12ce0b25903b09fe2d9e6b45753f359e9",
+  "ontologyMetadataSha256": "127b81a666f67d9917d0fd4da59c4e6ca7f20c916207d34dafc5102f59c0a97f",
+  "sdkTreeSha256": "ec24f5dbb6375ae439d5ebbb3af688a9cf8fbba8282096fdbe4d036cf87499be",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "09e93a0bc3867782201e50d21498c5e892685247becb0471850334c4624b7a58"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "cff9eef7f2bd128136a7fefcd68a39d522a4574086beebe0035379ca4ab5d8bf"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2c2c64c1c45b480c02d62f34571832d936836faf6e3a62bb30a35650cd42ab5b"
+    },
+    {
+      "path": "sdk/ontology/actions/approveAccommodationRequest.ts",
+      "sha256": "268cfa71e7fb5633733fc5a59580379f84fa97e0b56e459c9fbda824a0cd20dd"
+    },
+    {
+      "path": "sdk/ontology/actions/assignProctorToSession.ts",
+      "sha256": "d59725aa978638c74bab5de4c42af904bead1e515243dff50f29910e64d68d45"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSafetyConcern.ts",
+      "sha256": "b1f9175aedd0ea8593ecab2a46e7b8bfcb1bb51524b6372c353d90ae13fa2f80"
+    },
+    {
+      "path": "sdk/ontology/actions/logParticipantCheckIn.ts",
+      "sha256": "a74fc8db92583a6a80cc98c116ffcff8f272c6ba09852153505db2197c932c12"
+    },
+    {
+      "path": "sdk/ontology/actions/registerTestSession.ts",
+      "sha256": "d8d1cbf82c2ae8c7b4e1d52437541647232435949c2e67cad3756fe207f314bc"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyTestSession.ts",
+      "sha256": "18bfec25c4d877d8c41b3083cc6a97ce70cc359e70c4b953ec6b48b791c7b677"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "aec1d2c32a5202c55040217dca947a3015b14f7e0064663f355cf8267835be9e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "0b1a44ec4872be11c2a59de00b09463618f454749339c733ee22918679e0abd7"
+    },
+    {
+      "path": "sdk/ontology/objects/AccommodationRequest.ts",
+      "sha256": "72fa8a69502380416be3ad98cc60c8edb4ffc7eda0d1f1d7373b462e48645cb3"
+    },
+    {
+      "path": "sdk/ontology/objects/AttendanceRecord.ts",
+      "sha256": "43e0f9a2360bc94ea38100684a2c038b042d8735f8e10964c055bef24eb42c87"
+    },
+    {
+      "path": "sdk/ontology/objects/ProctorAssignment.ts",
+      "sha256": "603228ac35fb2262c5081b0f7ebe74669367beae629acfd2a60712598fb4dc38"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyConcern.ts",
+      "sha256": "88f7fd5d8ff11c2c232902b089104409acbf7923acc1d23910c01403ddd247ed"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyItem.ts",
+      "sha256": "da7757af36394b3cc89cef65bac4ff2d5f016a2a3a1ff9815aee1d13099b50d0"
+    },
+    {
+      "path": "sdk/ontology/objects/TestSession.ts",
+      "sha256": "397fb32c8dd10a59e9cf21f54c3d096bd01139fb5d0389a9b82435ce415a7424"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
