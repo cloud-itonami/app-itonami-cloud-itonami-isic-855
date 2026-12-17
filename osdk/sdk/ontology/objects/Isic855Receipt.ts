@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TestSession } from './TestSession.js';
+import type { Isic855SchemeEntry } from './Isic855SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AccommodationRequest {
+export namespace Isic855Receipt {
   export type PropertyKeys =
-    | 'accommodationId'
-    | 'accommodationType'
-    | 'approvedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'participantId'
-    | 'sessionId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly testSession: $SingleLinkAccessor<TestSession>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic855SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccommodationId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly accommodationId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'AccommodationType'
-     */
-    readonly accommodationType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ApprovedAt'
-     */
-    readonly approvedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +70,39 @@ export namespace AccommodationRequest {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParticipantId'
+     *   display name: 'ReceiptId'
      */
-    readonly participantId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace AccommodationRequest {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AccommodationRequest, AccommodationRequest.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic855Receipt, Isic855Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AccommodationRequest.Props = keyof AccommodationRequest.Props,
-  > = $Osdk.Instance<AccommodationRequest, OPTIONS, K>;
+    K extends keyof Isic855Receipt.Props = keyof Isic855Receipt.Props,
+  > = $Osdk.Instance<Isic855Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AccommodationRequest.Props = keyof AccommodationRequest.Props,
+    K extends keyof Isic855Receipt.Props = keyof Isic855Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AccommodationRequest extends $ObjectTypeDefinition {
+export interface Isic855Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AccommodationRequest';
-  primaryKeyApiName: 'accommodationId';
+  apiName: 'Isic855Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AccommodationRequest.ObjectSet;
-    props: AccommodationRequest.Props;
-    linksType: AccommodationRequest.Links;
-    strictProps: AccommodationRequest.StrictProps;
-    requiredProps: 'accommodationId';
-    apiName: 'AccommodationRequest';
-    description: 'An accessibility accommodation request for a participant in a test session.';
-    displayName: 'Accommodation Request';
+    objectSet: Isic855Receipt.ObjectSet;
+    props: Isic855Receipt.Props;
+    linksType: Isic855Receipt.Links;
+    strictProps: Isic855Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic855Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-855.';
+    displayName: 'ISIC-855 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +160,24 @@ export interface AccommodationRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      testSession: $ObjectMetadata.Link<TestSession, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic855SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'accommodationId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AccommodationId'
+       *   display name: 'CanonicalTargetId'
        */
-      accommodationId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AccommodationType'
-       */
-      accommodationType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ApprovedAt'
-       */
-      approvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +205,39 @@ export interface AccommodationRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParticipantId'
+       *   display name: 'ReceiptId'
        */
-      participantId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface AccommodationRequest extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AccommodationRequest';
+    rid: 'ri.Isic855Receipt';
     status: 'ACTIVE';
-    titleProperty: 'accommodationId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AccommodationRequest = {
+export const Isic855Receipt = {
   type: 'object',
-  apiName: 'AccommodationRequest',
+  apiName: 'Isic855Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'accommodationId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AccommodationRequest',
+    rid: 'ri.Isic855Receipt',
   },
-} satisfies AccommodationRequest & { internalDoNotUseMetadata: { rid: string } } as AccommodationRequest;
+} satisfies Isic855Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic855Receipt;
