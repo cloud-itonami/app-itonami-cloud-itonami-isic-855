@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TestSession } from './TestSession.js';
+import type { Isic855SchemeEntry } from './Isic855SchemeEntry.js';
+import type { Isic855CrosswalkEdge } from './Isic855CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AttendanceRecord {
+export namespace Isic855ConceptNode {
   export type PropertyKeys =
-    | 'attendanceId'
-    | 'checkInTime'
-    | 'checkOutTime'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPresent'
-    | 'participantId'
-    | 'sessionId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly testSession: $SingleLinkAccessor<TestSession>;
+    readonly crosswalkEdges: Isic855CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic855SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttendanceId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly attendanceId: $PropType['string'];
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckInTime'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkInTime: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckOutTime'
+     *   display name: 'ClassificationCode'
      */
-    readonly checkOutTime: $PropType['timestamp'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,21 +91,33 @@ export namespace AttendanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsPresent'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isPresent: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParticipantId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly participantId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +133,35 @@ export namespace AttendanceRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AttendanceRecord, AttendanceRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic855ConceptNode, Isic855ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AttendanceRecord.Props = keyof AttendanceRecord.Props,
-  > = $Osdk.Instance<AttendanceRecord, OPTIONS, K>;
+    K extends keyof Isic855ConceptNode.Props = keyof Isic855ConceptNode.Props,
+  > = $Osdk.Instance<Isic855ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AttendanceRecord.Props = keyof AttendanceRecord.Props,
+    K extends keyof Isic855ConceptNode.Props = keyof Isic855ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AttendanceRecord extends $ObjectTypeDefinition {
+export interface Isic855ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AttendanceRecord';
-  primaryKeyApiName: 'attendanceId';
+  apiName: 'Isic855ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AttendanceRecord.ObjectSet;
-    props: AttendanceRecord.Props;
-    linksType: AttendanceRecord.Links;
-    strictProps: AttendanceRecord.StrictProps;
-    requiredProps: 'attendanceId';
-    apiName: 'AttendanceRecord';
-    description: 'An attendance log entry recording participant check-in or check-out for a test session.';
-    displayName: 'Attendance Record';
+    objectSet: Isic855ConceptNode.ObjectSet;
+    props: Isic855ConceptNode.Props;
+    linksType: Isic855ConceptNode.Links;
+    strictProps: Isic855ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic855ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-855 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +169,43 @@ export interface AttendanceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      testSession: $ObjectMetadata.Link<TestSession, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic855CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic855SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'attendanceId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AttendanceId'
+       *   display name: 'CanonicalLabel'
        */
-      attendanceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckInTime'
+       *   display name: 'CanonicalTargetId'
        */
-      checkInTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckOutTime'
+       *   display name: 'ClassificationCode'
        */
-      checkOutTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +233,33 @@ export interface AttendanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPresent'
+       *   display name: 'HierarchyDepth'
        */
-      isPresent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParticipantId'
+       *   display name: 'OntologyVerificationState'
        */
-      participantId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'ParentConceptCode'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +273,21 @@ export interface AttendanceRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AttendanceRecord';
+    rid: 'ri.Isic855ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'attendanceId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AttendanceRecord = {
+export const Isic855ConceptNode = {
   type: 'object',
-  apiName: 'AttendanceRecord',
+  apiName: 'Isic855ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'attendanceId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AttendanceRecord',
+    rid: 'ri.Isic855ConceptNode',
   },
-} satisfies AttendanceRecord & { internalDoNotUseMetadata: { rid: string } } as AttendanceRecord;
+} satisfies Isic855ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic855ConceptNode;

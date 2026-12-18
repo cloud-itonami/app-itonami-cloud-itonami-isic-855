@@ -1,11 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProctorAssignment } from './ProctorAssignment.js';
-import type { AttendanceRecord } from './AttendanceRecord.js';
-import type { SafetyConcern } from './SafetyConcern.js';
-import type { AccommodationRequest } from './AccommodationRequest.js';
-import type { SupplyItem } from './SupplyItem.js';
+import type { Isic855ConceptNode } from './Isic855ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,43 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TestSession {
+export namespace Isic855CrosswalkEdge {
   export type PropertyKeys =
-    | 'capacity'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRegistered'
-    | 'scheduledEnd'
-    | 'scheduledStart'
-    | 'sessionId'
-    | 'sessionName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'venueId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly accommodationRequests: AccommodationRequest.ObjectSet;
-    readonly attendanceRecords: AttendanceRecord.ObjectSet;
-    readonly proctorAssignments: ProctorAssignment.ObjectSet;
-    readonly safetyConcerns: SafetyConcern.ObjectSet;
-    readonly supplyItems: SupplyItem.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic855ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Capacity'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacity: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,33 +82,33 @@ export namespace TestSession {
     /**
      *   property status: active
      *
-     *   display name: 'IsRegistered'
+     *   display name: 'MappingRelation'
      */
-    readonly isRegistered: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEnd'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scheduledEnd: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly sessionId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionName'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly sessionName: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,44 +121,38 @@ export namespace TestSession {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VenueId'
-     */
-    readonly venueId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TestSession, TestSession.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic855CrosswalkEdge, Isic855CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TestSession.Props = keyof TestSession.Props,
-  > = $Osdk.Instance<TestSession, OPTIONS, K>;
+    K extends keyof Isic855CrosswalkEdge.Props = keyof Isic855CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic855CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TestSession.Props = keyof TestSession.Props,
+    K extends keyof Isic855CrosswalkEdge.Props = keyof Isic855CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TestSession extends $ObjectTypeDefinition {
+export interface Isic855CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TestSession';
-  primaryKeyApiName: 'sessionId';
+  apiName: 'Isic855CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TestSession.ObjectSet;
-    props: TestSession.Props;
-    linksType: TestSession.Links;
-    strictProps: TestSession.StrictProps;
-    requiredProps: 'sessionId';
-    apiName: 'TestSession';
-    description: 'A scheduled examination session with registered participants, assigned proctors, and venue allocation.';
-    displayName: 'Test Session';
+    objectSet: Isic855CrosswalkEdge.ObjectSet;
+    props: Isic855CrosswalkEdge.Props;
+    linksType: Isic855CrosswalkEdge.Links;
+    strictProps: Isic855CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic855CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-855 concepts to external registries.';
+    displayName: 'ISIC-855 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -161,34 +160,42 @@ export interface TestSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      accommodationRequests: $ObjectMetadata.Link<AccommodationRequest, true>;
-      attendanceRecords: $ObjectMetadata.Link<AttendanceRecord, true>;
-      proctorAssignments: $ObjectMetadata.Link<ProctorAssignment, true>;
-      safetyConcerns: $ObjectMetadata.Link<SafetyConcern, true>;
-      supplyItems: $ObjectMetadata.Link<SupplyItem, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic855ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sessionId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Capacity'
+       *   display name: 'CanonicalTargetId'
        */
-      capacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,33 +217,33 @@ export interface TestSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRegistered'
+       *   display name: 'MappingRelation'
        */
-      isRegistered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEnd'
+       *   display name: 'OntologyVerificationState'
        */
-      scheduledEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'RepositoryAnchorId'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'TargetConceptCode'
        */
-      sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionName'
+       *   display name: 'TargetSchemeCode'
        */
-      sessionName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,28 +256,22 @@ export interface TestSession extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VenueId'
-       */
-      venueId: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TestSession';
+    rid: 'ri.Isic855CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'sessionId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TestSession = {
+export const Isic855CrosswalkEdge = {
   type: 'object',
-  apiName: 'TestSession',
+  apiName: 'Isic855CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sessionId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TestSession',
+    rid: 'ri.Isic855CrosswalkEdge',
   },
-} satisfies TestSession & { internalDoNotUseMetadata: { rid: string } } as TestSession;
+} satisfies Isic855CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic855CrosswalkEdge;
